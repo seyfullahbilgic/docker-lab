@@ -1,5 +1,7 @@
 # Docker Lab
 
+[![Main CI](https://github.com/seyfullahbilgic/docker-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/seyfullahbilgic/docker-lab/actions/workflows/ci.yml?query=branch%3Amain)
+
 Build a non-root HTTP counter using a multi-stage Dockerfile. The build stage compiles the application. The runtime stage copies the compiled artifact and runs it as UID 10001. Compose adds a named volume, a bridge network and a health check.
 
 ## Run and verify
@@ -27,3 +29,7 @@ curl -fsS http://127.0.0.1:18080/             # 1 after recreation
 `bash tests/smoke.sh` uses an isolated Compose project and removes its test volume on exit.
 
 [Maintainer website](https://seyfullahbilgic.com)
+
+## License
+
+[Apache License 2.0](LICENSE)
