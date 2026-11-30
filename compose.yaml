@@ -1,0 +1,26 @@
+services:
+  web:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:${LAB_PORT:-18080}:8080"
+    volumes:
+      - counter:/data
+    networks: [lab]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; assert urlopen('http://127.0.0.1:8080/healthz', timeout=2).status == 200"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  client:
+    image: python:3.12.12-slim
+    profiles: [tools]
+    networks: [lab]
+    user: "10001:10001"
+    command: ["python", "-c", "from urllib.request import urlopen; print(urlopen('http://web:8080/', timeout=5).read().decode().strip())"]
+networks:
+  lab:
+volumes:
+  counter:
