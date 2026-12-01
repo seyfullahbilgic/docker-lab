@@ -1,9 +1,9 @@
-FROM python:3.12.12-slim AS build
+FROM python:3.15.2-slim AS build
 WORKDIR /build
 COPY app.py .
 RUN python -m py_compile app.py && python -m compileall -b app.py
 
-FROM python:3.12.12-slim AS runtime
+FROM python:3.15.2-slim AS runtime
 RUN groupadd --gid 10001 lab && useradd --uid 10001 --gid lab lab \
     && install -d -o lab -g lab /data
 WORKDIR /app
